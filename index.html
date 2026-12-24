@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LISBET — Social behavior from animal tracking data</title>
+  <meta name="description" content="LISBET is a self-supervised transformer for discovering and classifying social behavior from animal tracking data. Install LISBET, try the quickstart or cite the paper.">
+  <link rel="canonical" href="https://lisbet.ai/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-black.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-white.svg" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply an explicit choice before the first paint. Otherwise CSS follows the device.
+    try {
+      const theme = localStorage.getItem("lisbet-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch { /* Storage can be disabled. */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="13" rx="2"/>
+      <path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16">
+      <path d="M3 13 13 3M4 3h9v9"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <path d="m4 12 5.5 5.5L20 6"/>
+    </symbol>
+  </svg>
+
+  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 2.5a9.5 9.5 0 0 1 0 19Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <main id="content">
+    <header id="about-lisbet">
+      <div class="logo">
+        <img src="assets/logo-black.svg" width="600" height="600" alt="LISBET">
+        <img src="assets/logo-white.svg" width="600" height="600" alt="">
+      </div>
+      <h1>Discover and classify <span>social behavior</span> <span>from animal tracking data.</span></h1>
+      <p>LISBET is a self-supervised transformer that discovers recurring patterns in how animals interact. With labeled examples, it can also learn to recognize specific behaviors.</p>
+    </header>
+
+    <section id="installation" aria-label="Get started">
+      <div class="command">
+        <span class="prompt" aria-hidden="true">$</span>
+        <code id="install">pip install lisbet</code>
+        <button type="button" class="copy" data-copy="install" aria-label="Copy installation command" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+        </button>
+      </div>
+      <p role="status"></p>
+      <nav aria-label="Project links">
+        <a href="https://docs.lisbet.ai/en/latest/getting_started/quickstart.html">Quickstart<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://docs.lisbet.ai/">Documentation<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/BelloneLab/lisbet">GitHub<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </section>
+
+    <section id="citing-lisbet" aria-label="Cite LISBET">
+      <p>
+        Chindemi,&nbsp;G., Girard,&nbsp;B. &amp; Bellone,&nbsp;C. (2023).
+        <a class="paper" href="https://doi.org/10.48550/arXiv.2311.04069">
+          <cite>LISBET: a machine learning model for the automatic segmentation of social behavior motifs.</cite>
+          <span class="arxiv">arXiv:2311.04069<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </p>
+      <button type="button" class="copy" data-copy="bibtex" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+        Copy BibTeX
+      </button>
+      <p role="status"></p>
+      <details>
+        <summary>View BibTeX</summary>
+        <pre><code id="bibtex">@misc{chindemi2023lisbet,
+  title={LISBET: a machine learning model for the automatic segmentation of social behavior motifs},
+  author={Giuseppe Chindemi and Benoit Girard and Camilla Bellone},
+  year={2023},
+  eprint={2311.04069},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV}
+}</code></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

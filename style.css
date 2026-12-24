@@ -1,0 +1,274 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin-italic.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --paper: #fff;
+  --on-dark: 0;
+  --secondary: color-mix(in srgb, var(--ink) 68%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 61%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --tint: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #fff;
+  --paper: #000;
+  --on-dark: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --ink: #fff;
+    --paper: #000;
+    --on-dark: 1;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, p, pre { margin: 0; }
+
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.375rem 1.25rem;
+  text-align: center;
+}
+
+main {
+  width: min(100%, 54rem);
+  min-width: 0;
+  margin: auto;
+}
+
+button, summary, a {
+  color: inherit;
+  cursor: pointer;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+}
+
+a { text-decoration: none; }
+a:hover, summary:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.symbols { position: absolute; width: 0; height: 0; }
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme {
+  position: absolute;
+  top: clamp(0.5rem, 2vw, 1.75rem);
+  right: clamp(0.5rem, 2vw, 1.75rem);
+  border-radius: 50%;
+}
+
+.theme:hover { background: var(--tint); }
+
+.logo {
+  display: grid;
+  width: clamp(7rem, 17svh, 10.5rem);
+  margin: 0 auto clamp(1.75rem, 4svh, 2.75rem);
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  grid-area: 1 / 1;
+}
+
+.logo img:last-child { opacity: var(--on-dark); }
+
+h1 {
+  font-size: clamp(2rem, 5.1vw, 3rem);
+  font-weight: 520;
+  letter-spacing: -0.027em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 span:first-child { display: inline-block; }
+h1 span:last-child { display: block; }
+
+header p {
+  max-width: 34rem;
+  margin: clamp(1rem, 2.4svh, 1.5rem) auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: -0.013em;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+
+#installation { margin-top: clamp(1.75rem, 4svh, 2.75rem); }
+
+.command {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.15rem 0.25rem;
+  min-height: 3.25rem;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--tint);
+}
+
+.prompt, code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.prompt { margin-right: 0.75em; color: var(--muted); user-select: none; }
+#install { margin-right: 1.25rem; user-select: all; }
+.command .copy { color: var(--secondary); }
+.command .icon { width: 1.2rem; height: 1.2rem; }
+.copy:hover { color: var(--ink); }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 530;
+  letter-spacing: -0.015em;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35em;
+}
+
+nav .icon { width: 0.85em; height: 0.85em; }
+
+#citing-lisbet {
+  max-width: 29rem;
+  margin: clamp(1.75rem, 5svh, 4rem) auto 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+#citing-lisbet::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 0 auto clamp(1.375rem, 3.5svh, 2.5rem);
+  background: var(--line);
+}
+
+.paper { display: block; color: var(--secondary); }
+.paper:hover { color: var(--ink); }
+.arxiv { white-space: nowrap; }
+.arxiv .icon { width: 0.775em; height: 0.775em; margin-left: 0.22em; }
+
+#citing-lisbet .copy, summary {
+  margin-top: 0.375rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 510;
+}
+
+#citing-lisbet .copy:hover { text-decoration: underline; }
+
+pre {
+  margin-top: 1rem;
+  padding: 1rem;
+  text-align: left;
+  background: var(--tint);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  user-select: all;
+}
+
+/* The checkmark confirms a copy visually. Only manual instructions take up space. */
+[role="status"]:not(.manual) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.manual {
+  margin-block: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--secondary);
+}
+
+#bibtex { scroll-margin-block: 1.5rem; }
+
+@media (max-width: 46rem) {
+  body { padding-block: 3rem 1.5rem; }
+  .logo { width: clamp(6.25rem, 15svh, 8rem); }
+  h1 { font-size: clamp(1.75rem, 7.9vw, 2.5rem); }
+  h1 span:last-child { display: inline; }
+  header p { font-size: 1rem; }
+  nav { gap: 0 clamp(0.875rem, 5vw, 1.75rem); font-size: 0.875rem; }
+}
+
+@media (max-width: 23rem) {
+  body { padding-inline: 1rem; }
+  nav { gap: 0 0.75rem; font-size: 0.8125rem; }
+  nav a { gap: 0.2em; }
+  #install { margin-right: 0.5rem; }
+  #citing-lisbet { font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav .icon, .theme svg { transition: transform 180ms ease-out; }
+  nav a:hover .icon { transform: translate(1px, -1px); }
+  .theme:hover svg { transform: rotate(25deg); }
+  ::view-transition-group(root) { animation-duration: 180ms; }
+}
